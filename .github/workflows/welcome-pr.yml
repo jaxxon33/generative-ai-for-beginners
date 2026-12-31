@@ -1,13 +1,17 @@
 name:  Welcome to the Microsoft Generative AI
 on:
   # Trigger the workflow on pull request
-  pull_request_target:
+  pull_request:
     types: [opened]
 
 permissions: {}
 
 jobs:
   asses-pull-request:
+    # Forks and Dependabot get read-only tokens.
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.actor != 'dependabot[bot]'
     permissions:
       pull-requests: write
     runs-on: ubuntu-latest
