@@ -1,13 +1,21 @@
 name: Lock closed issue
 
-on: 
+on:
   issues:
     types: [closed]
 
+permissions: {}
+
 jobs:
   lock:
+    permissions:
+      issues: write
     runs-on: ubuntu-latest
     steps:
-    - uses: OSDKDev/lock-issues@v1.1
-      with:
-        repo-token: "${{ secrets.GITHUB_TOKEN }}"
+      - uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        with:
+          script: |
+            await github.rest.issues.lock({
+              ...context.repo,
+              issue_number: context.issue.number
+            })
